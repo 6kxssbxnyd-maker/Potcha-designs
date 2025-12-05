@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POTCHA - Interior Design Company Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a3e 0%, #2d2d5f 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section img {
+            height: 60px;
+            width: auto;
+        }
+
+        .company-name {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #a8b5ff;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1a1a3e 0%, #2d2d5f 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #d0d5ff;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #6b7fff;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            background: #8fa3ff;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        section h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #1a1a3e;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #6b7fff;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #1a1a3e;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-text ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .about-text ul li {
+            padding: 8px 0;
+            color: #555;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .about-text ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #6b7fff;
+            font-weight: bold;
+        }
+
+        .gallery {
+            background: #f8f9fa;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item-info {
+            padding: 20px;
+        }
+
+        .gallery-item-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1a1a3e;
+        }
+
+        .gallery-item-info p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #f5f7ff 0%, #ffffff 100%);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #6b7fff;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 30px rgba(107, 127, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1a1a3e;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .process {
+            background: #f8f9fa;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+
+        .step {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: #6b7fff;
+            color: white;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1a1a3e;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a3e 0%, #2d2d5f 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: white;
+        }
+
+        .contact-section h2::after {
+            background: #a8b5ff;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h3 {
+            margin-bottom: 10px;
+        }
+
+        .contact-item p {
+            color: #d0d5ff;
+        }
+
+        footer {
+            background: #0f0f25;
+            color: #999;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            section h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/8a7b299b-868c-4fe6-a9e4-baac8979f5e7" alt="POTCHA Logo">
+                    <div class="company-name">POTCHA</div>
+                </div>
+                <nav>
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#process">Process</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Transform Your Space Into Art</h1>
+            <p>Premium Interior Design Solutions for Modern Living</p>
+            <a href="#contact" class="cta-button">Get Started Today</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About POTCHA</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>We Create Exceptional Interior Spaces</h3>
+                    <p>POTCHA is a leading interior design company dedicated to transforming spaces into stunning visual experiences. With expertise in modern design principles and innovative 3D visualization, we bring your vision to life.</p>
+                    <p>Our team specializes in creating functional, aesthetic spaces that reflect your personality and lifestyle.</p>
+                    <ul>
+                        <li>Expert Design Team</li>
+                        <li>3D Visualization & Rendering</li>
+                        <li>Residential & Commercial Projects</li>
+                        <li>Custom Solutions</li>
+                        <li>Professional 2D Planning</li>
+                        <li>Full Project Management</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/6ca47846-f070-4d7e-bc4b-0771acde0ca1.png" alt="2D Floor Plan" style="width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Residential Design</h3>
+                    <p>Transform your home with personalized interior design solutions tailored to your lifestyle and preferences.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>Commercial Spaces</h3>
+                    <p>Create professional environments that reflect your brand identity and enhance productivity.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📐</div>
+                    <h3>2D Floor Plans</h3>
+                    <p>Professional architectural drawings and floor plans for optimal space planning and visualization.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>3D Visualization</h3>
+                    <p>Stunning 3D renderings that bring your design to life before implementation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛋️</div>
+                    <h3>Space Planning</h3>
+                    <p>Strategic layout designs that maximize functionality and aesthetics of your space.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Project Management</h3>
+                    <p>End-to-end project oversight ensuring timely delivery and quality execution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="gallery">
+        <div class="container">
+            <h2>Portfolio</h2>
+            <div class="gallery-grid">
+                <!-- MINIMALIST COLLECTION -->
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/6ca47846-f070-4d7e-bc4b-0771acde0ca1.png" alt="2D Architectural Plan">
+                    <div class="gallery-item-info">
+                        <h3>2D Floor Plan</h3>
+                        <p>Professional architectural drawing with optimized space layout</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/e7813bfa-9700-4aa3-9e6d-1a54463edece.png" alt="Minimalist Bedroom">
+                    <div class="gallery-item-info">
+                        <h3>Minimalist Bedroom</h3>
+                        <p>Clean lines, white walls, natural light with geometric simplicity</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/84e95598-e82a-4d2b-8982-fb60ec2a7e27.png" alt="Minimalist Moodboard">
+                    <div class="gallery-item-info">
+                        <h3>Minimalist Moodboard</h3>
+                        <p>Design inspiration with neutral palettes and simple textures</p>
+                    </div>
+                </div>
+
+                <!-- SCANDINAVIAN MODERN COLLECTION -->
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/4d05bd6d-c201-4abe-bc5e-389e23082a98.png" alt="Scandinavian Living Room">
+                    <div class="gallery-item-info">
+                        <h3>Scandinavian Living Room</h3>
+                        <p>Warm wood, cozy textiles, natural light with hygge atmosphere</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/029a9282-6c3b-444d-a049-0bd09a909046.png" alt="Scandinavian Home Office">
+                    <div class="gallery-item-info">
+                        <h3>Scandinavian Home Office</h3>
+                        <p>Natural wood desk, ergonomic design with productive cozy workspace</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/8f5c93cc-ed57-4eca-9346-3d88de48db45.png" alt="Scandinavian Moodboard">
+                    <div class="gallery-item-info">
+                        <h3>Scandinavian Moodboard</h3>
+                        <p>Warm tones, natural materials, cozy textures and plants</p>
+                    </div>
+                </div>
+
+                <!-- MODERN CONTEMPORARY COLLECTION -->
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/b5522c3a-8914-4244-bd96-c1c6aafa4336.png" alt="Modern Kitchen">
+                    <div class="gallery-item-info">
+                        <h3>Modern Kitchen</h3>
+                        <p>Sleek cabinetry, stainless steel, minimalist handles and clean lines</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/390943c5-8a2f-456b-a6e1-177596de7486.png" alt="Modern Moodboard">
+                    <div class="gallery-item-info">
+                        <h3>Modern Moodboard</h3>
+                        <p>Industrial elements, steel grey, polished surfaces and cutting edge design</p>
+                    </div>
+                </div>
+
+                <!-- CLASSIC ELEGANT COLLECTION -->
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/420f4efa-8408-4593-b9c1-ad478821f17f.png" alt="Classic Dining Room">
+                    <div class="gallery-item-info">
+                        <h3>Classic Dining Room</h3>
+                        <p>Ornate chandelier, formal furniture with elegant luxury aesthetic</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/6b2f7ead-ab08-464c-bb46-e535f230dff0.png" alt="Minimalist Bathroom">
+                    <div class="gallery-item-info">
+                        <h3>Modern Bathroom</h3>
+                        <p>Floating vanity, white tiles, spa-like clean minimal design</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/136b31ac-d3a0-4949-b209-ca04260c79e4.png" alt="Classic Moodboard">
+                    <div class="gallery-item-info">
+                        <h3>Classic Moodboard</h3>
+                        <p>Rich jewel tones, ornate details, luxurious fabrics and gold accents</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process">
+        <div class="container">
+            <h2>Our Design Process</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>Initial meeting to understand your vision, needs, and budget requirements.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>2D Planning</h3>
+                    <p>Create detailed floor plans and technical drawings for space optimization.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>3D Rendering</h3>
+                    <p>Develop photorealistic 3D visualizations of your designed space.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Refinement</h3>
+                    <p>Incorporate your feedback and make adjustments until perfect.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Implementation</h3>
+                    <p>Oversee project execution with full quality control and management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <p>potcha@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Phone</h3>
+                    <p>+20 1111116841</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📍 Location</h3>
+                    <p>Egypt, Zahraa El Maadi</p>
+                </div>
+            </div>
+            <a href="#" class="cta-button">Schedule Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 POTCHA - Interior Design Company. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
